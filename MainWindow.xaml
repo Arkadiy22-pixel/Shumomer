@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Измеритель уровня шума" Height="547" Width="800"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterScreen" FontFamily="Arial" MinWidth="800" MaxWidth="800" MinHeight="547" MaxHeight="547">
     <Window.Resources>
         <Style TargetType="Button">
             <Setter Property="FontSize" Value="14"/>
@@ -20,7 +20,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid Margin="10,10,10,7" Background="#FF5ACEE4" RenderTransformOrigin="0.531,0.507">
+    <Grid x:Name="BackgroundGrid" Margin="0,0,0,-6" Background="#FF58CCEB" RenderTransformOrigin="0.531,0.507" MinWidth="800" Height="537" MinHeight="537" MaxWidth="800">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -28,49 +28,45 @@
         </Grid.RowDefinitions>
 
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="93*"/>
+            <ColumnDefinition Width="314*"/>
             <ColumnDefinition Width="Auto" MinWidth="393"/>
         </Grid.ColumnDefinitions>
 
         <!-- Левая панель - управление и отображение -->
-        <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,0,10" Grid.RowSpan="2">
-
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,20" Height="59">
-                <Button Content="Подключение устройства" Click="ConnectDevice_Click" VerticalAlignment="Top"/>
-                <Button Content="Экспорт" Click="Export_Click" VerticalAlignment="Top"/>
-            </StackPanel>
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,70,0,0" Grid.ColumnSpan="2">
 
             <!-- Отображение уровня шума -->
-            <Border BorderBrush="Gray" BorderThickness="1" Padding="20" Margin="0,0,0,20" Width="289">
+            <Border x:Name="BorderNoiseLevel" BorderBrush="Black" BorderThickness="1" Padding="10" Margin="0,0,0,20" Width="289" HorizontalAlignment="Center">
                 <StackPanel>
-                    <TextBlock Text="Уровень шума:" FontSize="18" Margin="0,0,0,10" FontWeight="Bold" HorizontalAlignment="Center"/>
-                    <TextBlock x:Name="NoiseLevelText" Text="50,3 дБ" FontSize="32" FontWeight="Bold" 
-                              HorizontalAlignment="Center" Margin="0,0,0,10"/>
-                    <TextBlock x:Name="StatusText" Text="НОРМА" FontSize="18" FontWeight="Bold" 
-                              Foreground="Green" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="NoiseLevel" Text="Уровень шума:" FontSize="18" Margin="0,0,0,10" FontWeight="Bold" HorizontalAlignment="Center" FontFamily="Arial Black"/>
+                    <TextBlock x:Name="NoiseLevelText" Text="00,0 дБ" FontSize="32" 
+                              HorizontalAlignment="Center" Margin="0,0,0,10" FontFamily="Arial Black"/>
+                    <TextBlock x:Name="StatusText" Text="---" FontSize="18" FontWeight="Bold" 
+                              Foreground="Green" HorizontalAlignment="Center" FontFamily="Arial Black"/>
                 </StackPanel>
             </Border>
 
             <!-- Кнопки управления -->
 
             <Button x:Name="MeasureButton" Content="ИЗМЕРИТЬ" Background="#FF4CAF50" 
-                       Foreground="Black" FontWeight="Bold" Click="MeasureButton_Click" Width="200"/>
-            <Button Content="СБРОСИТЬ" Click="ResetButton_Click" Background="#FFEA3535" FontWeight="Bold" Width="150" />
-            <Button Content="ОЧИСТИТЬ" Click="ClearButton_Click" FontWeight="Bold" Background="#FFF1E12C" Width="150"/>
+                       Foreground="Black" FontWeight="Bold" Click="MeasureButton_Click" Width="200" FontFamily="Arial Black" Height="35" FontSize="17"/>
+            <Button Content="СБРОСИТЬ" Click="ResetButton_Click" Background="#FFEA3535" FontWeight="Bold" Width="150" FontFamily="Arial Black" Height="35" FontSize="17" />
+            <Button Content="ОЧИСТИТЬ" Click="ClearButton_Click" FontWeight="Bold" Background="#FFF1E12C" Width="150" FontFamily="Arial Black" Height="35" FontSize="17"/>
 
             <!-- Среднее значение -->
         </StackPanel>
 
         <!-- Правая панель - история -->
-        <StackPanel Grid.Row="0" Grid.Column="1" Grid.RowSpan="2" Margin="24,39,0,0">
-            <TextBlock Text="История" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" Width="294" HorizontalAlignment="Left"/>
+        <StackPanel Grid.Row="1" Grid.Column="2" Margin="24,14,0,0">
+            <TextBlock x:Name="History" Text="История" FontSize="16" FontWeight="Bold" Margin="0,0,0,10" Width="294" HorizontalAlignment="Left" FontFamily="Arial Black"/>
 
             <Grid Height="315">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="0*"/>
-                    <ColumnDefinition Width="61*"/>
-                    <ColumnDefinition Width="61*"/>
-                    <ColumnDefinition Width="63*"/>
+                    <ColumnDefinition Width="91*"/>
+                    <ColumnDefinition Width="145*"/>
+                    <ColumnDefinition Width="42*"/>
+                    <ColumnDefinition Width="91*"/>
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
@@ -80,24 +76,41 @@
                 <!-- Заголовки таблицы -->
 
                 <!-- Список истории -->
-                <ListView x:Name="HistoryListView" Grid.Row="1" Margin="0,0,75,0" Grid.ColumnSpan="4" Grid.RowSpan="2">
+                <ListView x:Name="HistoryListView" Grid.Row="1" Margin="0,0,75,0" Grid.ColumnSpan="4" Grid.RowSpan="2" FontFamily="Arial Black">
                     <ListView.View>
                         <GridView>
                             <GridViewColumn Header="Дата" Width="100" DisplayMemberBinding="{Binding Date}"/>
                             <GridViewColumn Header="Время" Width="80" DisplayMemberBinding="{Binding Time}"/>
-                            <GridViewColumn Header="Значение" Width="100" DisplayMemberBinding="{Binding Value}"/>
+                            <GridViewColumn Header="Значение, дБ" Width="100" DisplayMemberBinding="{Binding Value}"/>
                         </GridView>
                     </ListView.View>
                 </ListView>
             </Grid>
-            <Border BorderBrush="Gray" BorderThickness="1" Padding="5" Width="294" Height="41" RenderTransformOrigin="0.252,0.565" HorizontalAlignment="Left">
+            <Border x:Name="BorderAverageValue" BorderBrush="Black" BorderThickness="1" Padding="5" Width="294" Height="41" RenderTransformOrigin="0.252,0.565" HorizontalAlignment="Left" Margin="0,14,0,0">
                 <StackPanel Orientation="Horizontal" Margin="0,0,-6,0">
-                    <TextBlock Text="Среднее значение:" FontWeight="Bold"/>
-                    <TextBlock x:Name="AverageValueText" Text="0 дБ" Margin="10,0,0,0"/>
+                    <TextBlock x:Name="AverageValue" Text="Среднее значение:" FontWeight="Bold" FontFamily="Arial Black"/>
+                    <TextBlock x:Name="AverageValueText" Text="0 дБ" Margin="10,0,0,0" FontFamily="Arial Black"/>
                 </StackPanel>
             </Border>
         </StackPanel>
+        <Menu Height="25" VerticalAlignment="Center" Grid.ColumnSpan="3">
+            <MenuItem Header="Подключение устройства" Height="25" FontFamily="Arial Black">
+                <MenuItem Header="Подключить" Height="25" FontFamily="Arial" Click="ConnectDevice_Click"/>
+            </MenuItem>
+            <MenuItem Header="Экспорт" Height="25" FontFamily="Arial Black">
+                <MenuItem Header="Экспорт в JSON" Height="25" FontFamily="Arial" Click="Export_Click"/>
+            </MenuItem>
+        </Menu>
+        <Button Content="" HorizontalAlignment="Left" Margin="307,5,0,0" Grid.Row="1" VerticalAlignment="Top" Width="28" Click="Dark_background" Height="28" BorderThickness="0,0,0,0" Grid.Column="2">
+            <Button.Background>
+                <ImageBrush ImageSource="/halfmoon64.png"/>
+            </Button.Background>
+        </Button>
+        <Button Content="" HorizontalAlignment="Left" Margin="340,5,0,0" Grid.Row="1" VerticalAlignment="Top" Width="30" Click="Light_background" Height="30" RenderTransformOrigin="0.762,0.359" BorderThickness="0,0,0,0" Grid.Column="2">
+            <Button.Background>
+                <ImageBrush ImageSource="/sun64.png"/>
+            </Button.Background>
+        </Button>
 
-        <!-- Статусная строка -->
     </Grid>
 </Window>

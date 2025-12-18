@@ -95,7 +95,7 @@
         </StackPanel>
         <Menu Height="25" VerticalAlignment="Center" Grid.ColumnSpan="3">
             <MenuItem Header="Подключение устройства" Height="25" FontFamily="Arial Black">
-                <MenuItem Header="Подключить" Height="25" FontFamily="Arial" Click="ConnectDevice_Click"/>
+                <MenuItem Header="Подключить Arduino" Height="25" FontFamily="Arial" Click="ConnectDevice_Click"/>
             </MenuItem>
             <MenuItem Header="Экспорт" Height="25" FontFamily="Arial Black">
                 <MenuItem Header="Экспорт в JSON" Height="25" FontFamily="Arial" Click="Export_Click"/>
